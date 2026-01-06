@@ -1,0 +1,47 @@
+:root {
+    --bg: #f0f4f8; --card-bg: #ffffff; --text: #1e293b;
+    --primary: #3b82f6; --secondary: #10b981; --accent: #f59e0b;
+    --danger: #ef4444; --border: #e2e8f0;
+}
+.dark-mode {
+    --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --border: #334155;
+}
+body { background-color: var(--bg); color: var(--text); font-family: 'Changa', sans-serif; margin: 0; padding: 10px; display: flex; justify-content: center; transition: 0.3s; }
+.app-container { width: 100%; max-width: 500px; }
+header { text-align: center; padding: 15px 0; }
+.logo { font-size: 2rem; font-weight: 700; color: var(--primary); }
+.dev-tag { font-size: 0.8rem; opacity: 0.7; }
+.theme-btn { position: fixed; top: 15px; left: 15px; width: 45px; height: 45px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; }
+
+/* أيقونة القفل الإدارية */
+.admin-lock { width: 35px; height: 35px; background: var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); opacity: 0.5; transition: 0.3s; }
+.admin-lock:hover { opacity: 1; background: var(--primary); color: white; }
+.history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+
+.card { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border); }
+.card-title { margin: 0; border-right: 4px solid var(--primary); padding-right: 10px; font-size: 1.1rem; }
+.game-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.timer-tag { background: var(--accent); color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; }
+.mode-tag { background: var(--primary); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
+input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Changa'; box-sizing: border-box; margin-bottom: 10px; }
+.vs-badge { text-align: center; font-weight: 900; color: var(--danger); margin: 5px 0; }
+.btn-primary { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1.1rem; }
+.scoreboard { display: flex; gap: 10px; margin-top: 15px; }
+.player-box { flex: 1; text-align: center; background: var(--bg); padding: 10px; border-radius: 15px; border: 1px solid var(--border); }
+.score { font-size: 3.5rem; font-weight: 900; color: var(--primary); margin: 5px 0; }
+.controls { display: flex; gap: 5px; }
+.controls button { background: var(--secondary); color: white; border: none; border-radius: 8px; padding: 0 12px; cursor: pointer; }
+.game-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.btn-sub { background: var(--border); border: none; padding: 10px; border-radius: 10px; font-weight: bold; cursor: pointer; color: var(--text); }
+.btn-cancel { grid-column: span 2; background: none; border: 1px solid var(--danger); color: var(--danger); padding: 10px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th { text-align: right; background: var(--bg); padding: 10px; }
+td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+.history-main-text { font-weight: bold; display: block; color: var(--primary); font-size: 14px; }
+.history-sub-text { font-size: 10px; opacity: 0.7; display: block; margin-top: 2px; }
+.mota-highlight { color: var(--accent); font-weight: bold; }
+.win-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 2000; text-align: center; color: white; }
+.win-content h1 { font-size: 4rem; color: #fff; text-shadow: 0 0 20px var(--primary); margin: 10px 0; }
+.mota-emoji { font-size: 6rem; margin: 15px 0; animation: bounce 1s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }

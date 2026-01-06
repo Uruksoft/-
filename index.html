@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوروك دومينو | الإصدار الملكي V7</title>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg: #f0f4f8; --card-bg: #ffffff; --text: #1e293b;
+            --primary: #3b82f6; --secondary: #10b981; --accent: #f59e0b;
+            --danger: #ef4444; --border: #e2e8f0;
+        }
+        .dark-mode {
+            --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --border: #334155;
+        }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Changa', sans-serif; margin: 0; padding: 10px; display: flex; justify-content: center; transition: 0.3s; }
+        .app-container { width: 100%; max-width: 500px; }
+        header { text-align: center; padding: 15px 0; }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .dev-tag { font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px; }
+        .theme-btn { position: fixed; top: 15px; left: 15px; width: 45px; height: 45px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; }
+        .admin-lock { width: 35px; height: 35px; background: var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0.5; }
+        .admin-lock:hover { opacity: 1; background: var(--primary); color: white; }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .card { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid var(--border); }
+        .card-title { margin: 0; border-right: 4px solid var(--primary); padding-right: 10px; font-size: 1.1rem; }
+        .game-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .timer-tag { background: var(--accent); color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; }
+        .mode-tag { background: var(--primary); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
+        input, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-family: 'Changa'; box-sizing: border-box; margin-bottom: 10px; }
+        .vs-badge { text-align: center; font-weight: 900; color: var(--danger); margin: 5px 0; }
+        .btn-primary { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 1.1rem; }
+        .scoreboard { display: flex; gap: 10px; margin-top: 15px; }
+        .player-box { flex: 1; text-align: center; background: var(--bg); padding: 10px; border-radius: 15px; border: 1px solid var(--border); }
+        .score { font-size: 3.5rem; font-weight: 900; color: var(--primary); margin: 5px 0; }
+        .controls { display: flex; gap: 5px; }
+        .controls button { background: var(--secondary); color: white; border: none; border-radius: 8px; padding: 0 12px; cursor: pointer; }
+        .game-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+        .btn-sub { background: var(--border); border: none; padding: 10px; border-radius: 10px; font-weight: bold; cursor: pointer; color: var(--text); }
+        .btn-cancel { grid-column: span 2; background: none; border: 1px solid var(--danger); color: var(--danger); padding: 10px; border-radius: 10px; font-weight: bold; cursor: pointer; }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+        .history-main-text { font-weight: bold; display: block; color: var(--primary); font-size: 14px; }
+        .history-sub-text { font-size: 10px; opacity: 0.7; display: block; margin-top: 2px; }
+        .mota-highlight { color: var(--accent); font-weight: bold; }
+        .links-section { margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border); text-align: center; }
+        .footer-title { font-size: 0.9rem; font-weight: bold; margin-bottom: 15px; opacity: 0.8; }
+        .links-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .footer-link { background: var(--card-bg); padding: 12px; border-radius: 12px; text-decoration: none; color: var(--text); font-size: 0.8rem; font-weight: bold; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; }
+        .footer-link:hover { transform: translateY(-3px); background: var(--primary); color: white; }
+        .telegram { background: #0088cc !important; color: white !important; border: none !important; }
+        .win-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 2000; text-align: center; color: white; padding: 20px; }
+        .mota-emoji { font-size: 6rem; margin: 15px 0; animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    </style>
+</head>
+<body class="light-mode" id="body">
+
+    <div class="theme-btn" onclick="toggleTheme()"><i id="theme-icon" class="fas fa-moon"></i></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">🎲 أوروك دومينو</div>
+            <div class="dev-tag">تطوير: أوروك سوفت | مرتضى حسين</div>
+        </header>
+
+        <section id="setup-screen" class="card">
+            <h3 class="card-title">فر جديد.. منو الحريف؟</h3>
+            <select id="gameMode"><option value="فردي">فردي</option><option value="زوجي">زوجي</option></select>
+            <input type="text" id="p1" placeholder="اسم الطرف الأول"><div class="vs-badge">ضد</div>
+            <input type="text" id="p2" placeholder="اسم الطرف الثاني">
+            <button class="btn-primary" onclick="startMatch()">بلش اللعب 🏃‍♂️</button>
+        </section>
+
+        <section id="game-screen" class="card" style="display: none;">
+            <div class="game-meta"><div id="mode-tag" class="mode-tag"></div><div id="game-timer" class="timer-tag">وقت الفر: 00:00</div></div>
+            <div class="scoreboard">
+                <div class="player-box"><h2 id="disp-p1"></h2><div class="score" id="s1">0</div><div class="controls"><input type="number" id="add1" placeholder="+"><button onclick="updateScore(1)">دك</button></div></div>
+                <div class="player-box"><h2 id="disp-p2"></h2><div class="score" id="s2">0</div><div class="controls"><input type="number" id="add2" placeholder="+"><button onclick="updateScore(2)">دك</button></div></div>
+            </div>
+            <div class="game-actions">
+                <button class="btn-sub" onclick="resetCurrentScores()">تصفير النقاط</button>
+                <button class="btn-sub" onclick="showSetup()">الرئيسية</button>
+                <button class="btn-cancel" onclick="abortMatch()">إلغاء الفر</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="history-header">
+                <h3 class="card-title"><i class="fas fa-trophy"></i> أرشيف الوحوش</h3>
+                <div class="admin-lock" onclick="adminAccess()"><i class="fas fa-user-shield"></i></div>
+            </div>
+            <div class="table-scroll"><table><tbody id="historyBody"></tbody></table></div>
+        </section>
+
+        <footer class="links-section">
+            <div class="footer-title">منصات ذات صلة</div>
+            <div class="links-grid">
+                <a href="https://uruksoft.github.io/Hope-Garden/" target="_blank" class="footer-link"><i class="fas fa-door-open"></i> حديقة الأمل</a>
+                <a href="https://uruksoft.github.io/Garden/" target="_blank" class="footer-link"><i class="fas fa-futbol"></i> كرة القدم</a>
+                <a href="https://uruksoft.github.io/URUK-SOFT/" target="_blank" class="footer-link"><i class="fas fa-code"></i> أوروك سوفت</a>
+                <a href="https://t.me/uruksoft" target="_blank" class="footer-link telegram"><i class="fab fa-telegram"></i> تليجرام</a>
+            </div>
+        </footer>
+    </div>
+
+    <div id="win-overlay" class="win-overlay">
+        <h1 id="winner-name-big"></h1>
+        <div id="mota-emoji" class="mota-emoji"></div>
+        <p id="win-status-text" style="font-size:1.5rem"></p>
+        <p id="win-time-final"></p>
+        <button class="btn-primary" onclick="resetAfterWin()" style="width:200px">فر جديد</button>
+    </div>
+
+    <script>
+        const CONFIG = {
+            tgToken: "8174747468:AAHj8vKg0x8sHrRu90jhDlLANV1MrF5i7xU",
+            chatId: "-1003353598396",
+            mKey: "$2a$10$nbgEuYtkGYhyQ4pjfdLqc.jIV4M/3aG9LeSlE90Wg/ssJl87ZkXOi",
+            binId: "695cee71ae596e708fc89e9b"
+        };
+
+        let gameState = { scores: [0, 0], names: ["", ""], mode: "فردي", isActive: false, elapsedSeconds: 0, timerInterval: null };
+
+        window.onload = () => {
+            const saved = localStorage.getItem('oruk_domino_state');
+            if (saved) { gameState = JSON.parse(saved); if (gameState.isActive) resumeMatch(); }
+            loadHistory();
+        };
+
+        function startMatch() {
+            const n1 = document.getElementById('p1').value, n2 = document.getElementById('p2').value;
+            if(!n1 || !n2) return alert("اكتب الأسامي!");
+            gameState = { scores: [0, 0], names: [n1, n2], mode: document.getElementById('gameMode').value, isActive: true, elapsedSeconds: 0 };
+            resumeMatch();
+        }
+
+        function resumeMatch() {
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+            document.getElementById('disp-p1').innerText = gameState.names[0];
+            document.getElementById('disp-p2').innerText = gameState.names[1];
+            document.getElementById('s1').innerText = gameState.scores[0];
+            document.getElementById('s2').innerText = gameState.scores[1];
+            document.getElementById('mode-tag').innerText = "النمط: " + gameState.mode;
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            gameState.timerInterval = setInterval(() => {
+                gameState.elapsedSeconds++;
+                const mins = Math.floor(gameState.elapsedSeconds/60).toString().padStart(2,'0');
+                const secs = (gameState.elapsedSeconds%60).toString().padStart(2,'0');
+                document.getElementById('game-timer').innerText = `وقت الفر: ${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function updateScore(p) {
+            const inp = document.getElementById('add' + p);
+            gameState.scores[p-1] += parseInt(inp.value) || 0;
+            document.getElementById('s' + p).innerText = gameState.scores[p-1];
+            inp.value = ""; localStorage.setItem('oruk_domino_state', JSON.stringify(gameState));
+            if(gameState.scores[0] >= 151 || gameState.scores[1] >= 151) finalizeMatch();
+        }
+
+        async function finalizeMatch() {
+            clearInterval(gameState.timerInterval);
+            const wIdx = gameState.scores[0] >= 151 ? 0 : 1, lIdx = wIdx === 0 ? 1 : 0;
+            const winner = gameState.names[wIdx], loser = gameState.names[lIdx], lScore = gameState.scores[lIdx];
+            const duration = document.getElementById('game-timer').innerText;
+            const statusText = lScore < 30 ? `${loser} سوة موطة لـ ${winner} 🍦` : `${winner} غلب ${loser} ✅`;
+
+            document.getElementById('winner-name-big').innerText = winner;
+            document.getElementById('mota-emoji').innerText = lScore < 30 ? "🍦" : "👑";
+            document.getElementById('win-status-text').innerText = statusText;
+            document.getElementById('win-time-final').innerText = `مدة الفر: ${duration}`;
+            document.getElementById('win-overlay').style.display = 'flex';
+            confetti();
+
+            const record = { winner, loser, score: `151 - ${lScore}`, status: statusText, date: new Date().toLocaleDateString('ar-IQ'), duration };
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}/latest`, { headers: {'X-Master-Key': CONFIG.mKey} });
+            const data = await res.json();
+            let history = data.record.history || [];
+            history.unshift(record);
+            await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}`, {
+                method: 'PUT', headers: {'Content-Type': 'application/json', 'X-Master-Key': CONFIG.mKey},
+                body: JSON.stringify({history: history.slice(0, 30)})
+            });
+            fetch(`https://api.telegram.org/bot${CONFIG.tgToken}/sendMessage`, {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ chat_id: CONFIG.chatId, text: `🏆 فر جديد من أوروك!\n${statusText}\nالنتيجة: 151 - ${lScore}` })
+            });
+        }
+
+        async function loadHistory() {
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}/latest`, { headers: {'X-Master-Key': CONFIG.mKey} });
+                const d = await res.json();
+                const history = d.record.history || [];
+                let stats = {};
+                history.forEach(h => {
+                    if(!stats[h.winner]) stats[h.winner] = { win: 0, loss: 0 };
+                    if(!stats[h.loser]) stats[h.loser] = { win: 0, loss: 0 };
+                    stats[h.winner].win++; stats[h.loser].loss++;
+                });
+                let rows = "";
+                history.forEach(h => {
+                    const wS = stats[h.winner];
+                    rows += `<tr><td><span class="history-main-text">${h.winner}</span>
+                    <span class="history-sub-text">لعب ${wS.win + wS.loss} فر (فاز ${wS.win} / خسر ${wS.loss})</span></td>
+                    <td><b>${h.score}</b></td><td class="${h.status.includes('🍦')?'mota-highlight':''}">${h.status}</td></tr>`;
+                });
+                document.getElementById('historyBody').innerHTML = rows;
+            } catch(e) { document.getElementById('historyBody').innerHTML = "السجل فارغ"; }
+        }
+
+        async function adminAccess() {
+            if (prompt("الرمز السري (المدير):") === "1995") {
+                const choice = prompt("1. تصفير السجل\n2. مسح آخر فر");
+                if(choice === "1" && confirm("متأكد؟")) {
+                    await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}`, {
+                        method: 'PUT', headers: {'Content-Type': 'application/json', 'X-Master-Key': CONFIG.mKey},
+                        body: JSON.stringify({history: []})
+                    });
+                    location.reload();
+                } else if (choice === "2") {
+                    const res = await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}/latest`, { headers: {'X-Master-Key': CONFIG.mKey} });
+                    const d = await res.json();
+                    let h = d.record.history; h.shift();
+                    await fetch(`https://api.jsonbin.io/v3/b/${CONFIG.binId}`, {
+                        method: 'PUT', headers: {'Content-Type': 'application/json', 'X-Master-Key': CONFIG.mKey},
+                        body: JSON.stringify({history: h})
+                    });
+                    location.reload();
+                }
+            }
+        }
+
+        function resetAfterWin() { gameState.isActive = false; localStorage.removeItem('oruk_domino_state'); location.reload(); }
+        function showSetup() { document.getElementById('game-screen').style.display = 'none'; document.getElementById('setup-screen').style.display = 'block'; }
+        function resetCurrentScores() { if(confirm("تصفر؟")) { gameState.scores = [0, 0]; resumeMatch(); } }
+        function abortMatch() { if(confirm("إلغاء؟")) { gameState.isActive = false; localStorage.removeItem('oruk_domino_state'); location.reload(); } }
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+    </script>
+</body>
+</html>
